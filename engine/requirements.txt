@@ -11,3 +11,5 @@ rarfile>=4.2,<5
 fonttools[woff]>=4.60,<5
 ezdxf>=1.4,<2
 pillow-heif>=1.1,<2
+yt-dlp[default]==2026.11.23
+curl-cffi==0.15.0

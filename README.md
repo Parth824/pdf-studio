@@ -4,7 +4,51 @@ A responsive Next.js / React PDF toolkit inspired by the tool-grid experience of
 
 The app also includes a **local-only file converter** at `/convert`, with a dark interface, searchable format dropdowns, category catalogue, individual output formats, batch processing, settings, and ZIP downloads. Open `/convert?from=zip&to=rar` for the ZIP-to-RAR workflow. It does not use CloudConvert's API and never sends conversion files to an external service.
 
-## Local file converter
+## Video downloader
+
+Open `/video-downloader` for one link field covering YouTube, Instagram, Facebook,
+TikTok, Pinterest, Reddit, Threads, and Dailymotion. It provides a public-video
+preview, available quality limits, MP4, MP3 at 192 kbps, original-format downloads,
+progress polling, cancellation, and streamed downloads. The header, home page,
+and footer link to this tool.
+
+```powershell
+npm.cmd run setup:video
+```
+
+The host runs yt-dlp and FFmpeg. Windows setup installs a checksum-verified Deno
+runtime inside `.runtime/tools` for YouTube's JavaScript extraction; an installed
+Deno is preferred. On other hosts, install Deno 2.3+ or use Node.js 22+.
+`DENO_PATH` and `FFMPEG_PATH` can override executable discovery. The Docker image
+already uses Node.js 22 and FFmpeg.
+
+Support is source-dependent, not universal. Only direct public, non-DRM,
+single-video posts are handled. No account cookies, private stories, paid videos,
+live streams, playlists, or photo carousels are imported. Threads is a best-effort
+reader for publicly exposed post metadata and can be unavailable. Platform login
+requirements, anti-bot checks, regional restrictions, and site changes can prevent
+downloads. The interface reports those errors instead of claiming every link works.
+
+Each job has a 250 MB output limit, a 30-minute media limit when duration is
+available or FFprobe can inspect it, and a 2-minute inspection / 10-minute download
+timeout. Two jobs may run at once. Temporary media is removed after 30 minutes,
+or earlier when the eight-job cache is full. Public tunnel downloads still run on
+this computer and use its network connection. Keep the host awake.
+
+`/api/video` creates asynchronous jobs, polls their status, cancels jobs, and streams
+completed files using unguessable job IDs. Requests cannot specify filenames,
+format expressions, authentication data, or executable options. Input domains are
+restricted to the listed platforms; redirected HTTP/media requests are checked
+against public IP ranges, with DNS pinning for both Python and native curl traffic.
+Native curl automatic redirects are disabled and each redirect is revalidated.
+Timeout/cancellation stops the downloader's process family.
+
+Run `.venv\Scripts\python.exe engine\test_video.py` for validation tests, and
+`node scripts/check-video.mjs` for the real browser flow (set `TEST_URL` to the
+running server). Network tests require reachable public videos. Platform behavior
+can change; verify the pinned yt-dlp and curl-cffi versions before updating them.
+
+## File conversion categories
 
 | Category | Local implementation |
 | --- | --- |

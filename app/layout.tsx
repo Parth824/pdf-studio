@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./converter.css";
+import "./video.css";
 export const metadata: Metadata = {
   title: "PDF Studio — All your PDF tools, in one place",
   description:

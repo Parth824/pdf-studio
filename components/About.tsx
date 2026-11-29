@@ -33,6 +33,12 @@ export default function About() {
           conversion programs run on the host computer.
         </p>
         <p>
+          Video downloads contact the platform you choose from the host computer.
+          Prepared video and audio files are stored temporarily for up to 30
+          minutes so you can save them, and may expire sooner when the download
+          queue fills. No account cookies or private-video credentials are used.
+        </p>
+        <p>
           File conversions use local engines only, with no cloud fallback.
           Translation can use a LibreTranslate service running on this same
           computer; remote translation endpoints are rejected. No analytics,

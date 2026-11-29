@@ -15,6 +15,7 @@ export default function Footer() {
         <p>A little less paperwork. A little more possibility.</p>
         <div>
           <Link href="/">All tools</Link>
+          <Link href="/video-downloader">Video downloader</Link>
           <Link href="/workflow">Workflows</Link>
           <Link href="/about">About & privacy</Link>
           <Link href="/workspace">My workspace</Link>

@@ -20,7 +20,7 @@ export default function Header() {
         <nav className="main-nav" aria-label="Main navigation">
           <Link href="/merge">MERGE PDF</Link>
           <Link href="/split">SPLIT PDF</Link>
-          <Link href="/compress">COMPRESS PDF</Link>
+          <Link href="/video-downloader">VIDEO DOWNLOADER</Link>
           <Link href="/convert">CONVERT FILES</Link>
           <button onClick={() => setMenu(!menu)} aria-expanded={menu}>
             ALL PDF TOOLS <Icon name="ChevronDown" size={14} />
@@ -46,6 +46,9 @@ export default function Header() {
       {menu && (
         <div className="mega-menu">
           <div className="mega-inner">
+            <Link href="/video-downloader" className="converter-menu-link" onClick={() => setMenu(false)}>
+              Video downloader — YouTube, Instagram, Facebook, TikTok & more
+            </Link>
             <Link
               href="/convert"
               className="converter-menu-link"

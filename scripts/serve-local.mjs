@@ -5,11 +5,13 @@ const directory = path.resolve('.runtime');
 mkdirSync(directory, { recursive: true });
 const python = path.resolve('.venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python');
 if (existsSync(python)) {
-  await new Promise((resolve, reject) => {
-    const setup = spawn(python, ['engine/office_service.py', '--auto-start'], { windowsHide: true, stdio: 'inherit' });
-    setup.on('error', reject);
-    setup.on('exit', code => code === 0 ? resolve() : reject(new Error('The local Office service could not start.')));
+  // Office can take a while to warm up. PDF and video tools can serve meanwhile.
+  const officeLog = openSync(path.join(directory, 'office-startup.log'), 'a');
+  const setup = spawn(python, ['engine/office_service.py', '--auto-start'], {
+    windowsHide: true, detached: true, stdio: ['ignore', officeLog, officeLog],
   });
+  setup.on('error', error => console.warn(`Office warmup could not start: ${error.message}`));
+  setup.unref();
 }
 const port = process.env.PDF_STUDIO_PORT || '3000';
 const output = openSync(path.join(directory, 'server.log'), 'a');

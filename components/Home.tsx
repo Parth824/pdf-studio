@@ -66,6 +66,7 @@ export default function Home() {
         </div>
       </section>
       <main className="home-main" id="tools">
+        <Link href="/video-downloader" className="video-home-link"><div><strong>Meet your all-in-one video downloader.</strong><p>YouTube, Instagram, Facebook, TikTok, Pinterest, Reddit, Threads & Dailymotion.</p></div><span>Download a video</span></Link>
         <div className="tool-toolbar">
           <div
             className="category-tabs"
