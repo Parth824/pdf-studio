@@ -4,6 +4,46 @@ A responsive Next.js / React PDF toolkit inspired by the tool-grid experience of
 
 The app also includes a **local-only file converter** at `/convert`, with a dark interface, searchable format dropdowns, category catalogue, individual output formats, batch processing, settings, and ZIP downloads. Open `/convert?from=zip&to=rar` for the ZIP-to-RAR workflow. It does not use CloudConvert's API and never sends conversion files to an external service.
 
+## QR Studio
+
+Open `/qr-generator` for 26 QR content types: website, text, Wi-Fi, vCard, email,
+SMS, WhatsApp, phone, location, PDF, images, video, MP3, links, social networks,
+business, menu, coupon, product, vCard Plus, apps, landing page, event, feedback,
+playlist and GS1 Digital Link (GTIN validation; this does not register identifiers).
+
+Static codes encode their contents directly and can be downloaded without saving.
+Dynamic codes use `/q/<id>`; edit their content without changing that URL. They
+support pause/reactivation, optional password and expiration, visit counts by
+day/device, link-click counts, CSV statistics, and feedback. A visit is not a
+unique person. No IP geolocation or third-party tracking pixels are collected.
+
+Customize colors, patterns, center logos, frames and captions; save browser-local
+design templates; export PNG, JPG, WebP, SVG and PDF. CSV bulk creation supports
+up to 50 codes, exported as an SVG ZIP. Filter saved codes by folder and
+download them together as a ZIP. Upload PNG, JPEG, WebP, PDF, MP3 and MP4
+files up to 10 MB per code and 256 MB across this host.
+
+Saved records, password hashes, scan totals and uploads persist under `.runtime/qr`
+and survive server restarts. Back up this directory securely. Codes are isolated
+by a random private workspace key kept in the browser. Use **My QR codes →
+Workspace access** to export or restore the key, including after changing tunnel
+addresses. It grants full control over that workspace; keep it private. There is
+no email recovery, account/team-role system or subscription billing. Maximums:
+100 codes per workspace, 1,000 per host, 500 feedback responses per code.
+
+The existing temporary public tunnel is supported. **A dynamic QR printed with a
+temporary hostname stops working when that tunnel expires.** New tunnel names do
+not update existing printed codes. Restore your workspace key on the new site,
+choose **Use current address** and download a replacement QR for each old link.
+Use a permanent hostname and a continuously
+running host for durable dynamic campaigns. Static QR codes do not need this host.
+Uploaded content remains until its QR is deleted; password protection applies to
+both the content page and its files. Do not use this demo as sensitive storage.
+
+Run `npm run test:qr` for payload/decoding/API checks and
+`npm run test:qr-browser` for creation, exports, management, bulk and mobile flows.
+Set `TEST_URL` to the running server (default `http://127.0.0.1:3000`).
+
 ## Video downloader
 
 Open `/video-downloader` for one link field covering YouTube, Instagram, Facebook,

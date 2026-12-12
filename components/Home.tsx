@@ -66,7 +66,26 @@ export default function Home() {
         </div>
       </section>
       <main className="home-main" id="tools">
-        <Link href="/video-downloader" className="video-home-link"><div><strong>Meet your all-in-one video downloader.</strong><p>YouTube, Instagram, Facebook, TikTok, Pinterest, Reddit, Threads & Dailymotion.</p></div><span>Download a video</span></Link>
+        <Link href="/qr-generator" className="qr-home-link">
+          <div>
+            <strong>Small code. Endless possibilities.</strong>
+            <p>
+              Meet QR Studio. Create custom QR codes for links, Wi-Fi, contacts,
+              menus, documents & more.
+            </p>
+          </div>
+          <span>Create a QR code</span>
+        </Link>
+        <Link href="/video-downloader" className="video-home-link">
+          <div>
+            <strong>Meet your all-in-one video downloader.</strong>
+            <p>
+              YouTube, Instagram, Facebook, TikTok, Pinterest, Reddit, Threads &
+              Dailymotion.
+            </p>
+          </div>
+          <span>Download a video</span>
+        </Link>
         <div className="tool-toolbar">
           <div
             className="category-tabs"

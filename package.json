@@ -12,20 +12,30 @@
     "test:browser": "node scripts/smoke.mjs",
     "setup:engine": "node scripts/setup-engine.mjs",
     "setup:video": "node scripts/setup-video.mjs",
-    "test:video": "node scripts/test-video.mjs"
+    "test:video": "node scripts/test-video.mjs",
+    "test:qr": "tsx scripts/test-qr.ts",
+    "test:qr-browser": "node scripts/check-qr.mjs"
   },
   "dependencies": {
+    "jspdf": "^4.2.1",
+    "jszip": "^3.10.2",
     "lucide-react": "^0.468.0",
     "next": "16.4.6",
+    "qrcode": "^1.5.4",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "@types/node": "^22.10.0",
+    "@types/pngjs": "^6.0.5",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0",
     "prettier": "^3.10.1",
+    "tsx": "^4.23.15",
     "typescript": "^5.7.0"
   }
 }

@@ -41,9 +41,17 @@ export default function About() {
         <p>
           File conversions use local engines only, with no cloud fallback.
           Translation can use a LibreTranslate service running on this same
-          computer; remote translation endpoints are rejected. No analytics,
-          advertising trackers, accounts, or cloud storage integrations are
-          included.
+          computer; remote translation endpoints are rejected. No advertising
+          trackers, accounts, or cloud storage integrations are included.
+        </p>
+        <p>
+          QR Studio generates static downloads in your browser. When you save a
+          QR, its content, design and uploaded files remain on the host computer
+          until you delete it. Dynamic QR visits record daily counts, browser
+          device categories and link clicks; feedback forms store submitted
+          ratings and comments. IP addresses and precise locations are not
+          stored. Your browser's private workspace key controls access to these
+          records. Export that key before changing browsers or public addresses.
         </p>
       </section>
       <section className="content-card">
