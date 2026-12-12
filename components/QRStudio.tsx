@@ -652,9 +652,11 @@ export default function QRStudio() {
                     <div className="qr-alert subtle">
                       <Link2 size={18} />
                       <span>
-                        Temporary address: this QR works only while its current
-                        public link and host remain online. A new tunnel address
-                        will not update printed codes.
+                        {origin.includes(".trycloudflare.com")
+                          ? "This temporary address expires with the tunnel. Use the permanent website before printing."
+                          : /localhost|127\.0\.0\.1/.test(origin)
+                            ? "This local address only works on this computer. Use the public website to create a QR for other devices."
+                            : "Your QR keeps this website address when you edit it. The computer hosting the content must be online when someone scans it."}
                       </span>
                     </div>
                     <div className="qr-fields">
@@ -1318,7 +1320,7 @@ export default function QRStudio() {
             </label>
             <p className="qr-help">
               Static bulk codes download directly. Dynamic bulk codes use this
-              temporary website address. If a batch is interrupted, completed
+              website address and need the host online. If a batch is interrupted, completed
               dynamic codes remain in My QR codes.
             </p>
             <button

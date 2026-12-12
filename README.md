@@ -1,5 +1,7 @@
 # PDF Studio
 
+[Open the public website](https://pdf-studio-parth824.parth-globalsurat.chatgpt.site/) · [Hosting and reconnection](DEPLOYMENT.md)
+
 A responsive Next.js / React PDF toolkit inspired by the tool-grid experience of iLovePDF, with independent branding and a Python document-processing backend. This is a web application; React Native is not required for the browser interface.
 
 The app also includes a **local-only file converter** at `/convert`, with a dark interface, searchable format dropdowns, category catalogue, individual output formats, batch processing, settings, and ZIP downloads. Open `/convert?from=zip&to=rar` for the ZIP-to-RAR workflow. It does not use CloudConvert's API and never sends conversion files to an external service.

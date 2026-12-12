@@ -1,4 +1,8 @@
+param([switch]$Reconnect)
 $projectRoot = Split-Path -Parent $PSScriptRoot
+if (-not $Reconnect -and (Test-Path -LiteralPath (Join-Path $projectRoot '.runtime/public-site-key.pem'))) {
+    Set-Content -LiteralPath (Join-Path $projectRoot '.runtime/sharing-disabled') -Value 'Public processing paused by the owner.'
+}
 $statePath = Join-Path $projectRoot '.runtime/tunnel.json'
 if (Test-Path -LiteralPath $statePath) {
     $tunnelState = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
